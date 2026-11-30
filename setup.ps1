@@ -31,6 +31,7 @@ if ((Test-Path $PROFILE) -and (Select-String -Path $PROFILE -SimpleMatch $line -
 # PATH), so this part is a no-op on the second run. Each entry: winget id -> command name
 # used to detect an existing install (any install method counts, not just winget).
 $tools = @(
+  @{ Id = 'Starship.Starship';   Cmd = 'starship' } # prompt (config: .posh/starship.toml)
   @{ Id = 'junegunn.fzf';        Cmd = 'fzf' }      # Ctrl+r / Ctrl+t via PSFzf, and `ji`
   @{ Id = 'ajeetdsouza.zoxide';  Cmd = 'zoxide' }   # `j` / `ji` directory jumper
   @{ Id = 'sharkdp.fd';          Cmd = 'fd' }       # FZF_DEFAULT_COMMAND / Alt+c (falias.ps1)
