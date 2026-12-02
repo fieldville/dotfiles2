@@ -17,8 +17,24 @@ alias gl='git pull'
 alias gpr='git pull --rebase'
 alias gpp='git pull && git push'
 alias gup='git fetch && git rebase'
-alias gp='git push'
-alias gpo='git push origin'
+# gp: git push, but -f / --force become --force-with-lease --force-if-includes, so a force
+# push is refused when the remote has commits you never pulled into this branch.
+# A raw force push is still `git push --force`. Combined short flags (-uf) pass through as-is.
+unalias gp gpo gpf 2>/dev/null
+gp() {
+  local a
+  local -a args=()
+  for a in "$@"; do
+    case "$a" in
+      -f|--force) args+=(--force-with-lease --force-if-includes) ;;
+      *) args+=("$a") ;;
+    esac
+  done
+  git push "${args[@]}"
+}
+[ -n "$ZSH_VERSION" ] && command -v compdef >/dev/null 2>&1 && compdef _git gp=git-push
+alias gpo='gp origin'
+alias gpf='gp --force'
 alias gdv='git diff -w "$@" | vim -R -'
 alias gc='git commit -v'
 alias gca='git commit -v -a'

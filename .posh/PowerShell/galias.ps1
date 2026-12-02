@@ -29,8 +29,17 @@ function gpr { git pull --rebase @args }
 function glr { git pull --rebase @args }   # PowerShell-only (kept for existing habit)
 function gpp { git pull; if ($LASTEXITCODE -eq 0) { git push } }
 function gup { git fetch; if ($LASTEXITCODE -eq 0) { git rebase @args } }
-function gp { git push @args }
-function gpo { git push origin @args }
+# gp: git push, but -f / --force become --force-with-lease --force-if-includes, so a force
+# push is refused when the remote has commits you never pulled into this branch.
+# A raw force push is still `git push --force`. Combined short flags (-uf) pass through as-is.
+function gp {
+  $pushArgs = foreach ($a in $args) {
+    if ($a -ceq '-f' -or $a -ceq '--force') { '--force-with-lease'; '--force-if-includes' } else { $a }
+  }
+  git push @pushArgs
+}
+function gpo { gp origin @args }
+function gpf { gp --force @args }
 
 # diff
 function gd { git diff @args }
