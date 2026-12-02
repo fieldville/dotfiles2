@@ -4,6 +4,8 @@ bind generic G move-last-line
 # main view には既定で bind main G :toggle commit-title-graph があり generic より優先されるので明示的に上書き
 bind main G move-last-line
 bind generic <Ctrl-G> :toggle commit-title-graph
+# 横に長い差分を折り返して読めるよう wrap 表示をトグル
+bind generic W :toggle wrap-lines
 #set show-rev-graph = no
 bind generic L !git reflog
 # コミットハッシュをクリップボードへ (macOS: pbcopy / Windows Git Bash: clip)
