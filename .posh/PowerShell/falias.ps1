@@ -7,7 +7,6 @@
 #    pipelines are replaced by fzf field tokens ({2} = 2nd whitespace-separated field) or by
 #    a PowerShell loop around fzf (fshow, fstash).
 #  - `sed 1d` + `fzf` is replaced by `fzf --header-lines=1`, which keeps the header visible.
-#  - fzf-tmux's dynamic height is approximated with `--height=~100%`.
 #  - fkill uses Get-Process / Stop-Process (no signal argument on Windows).
 #  - brew helpers (bup / bcp) have no counterpart.
 #
