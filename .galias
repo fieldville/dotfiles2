@@ -40,6 +40,12 @@ alias gc='git commit -v'
 alias gca='git commit -v -a'
 alias gcma='git checkout master'
 alias gcm='git checkout main'
+# git switch (git 2.23+): same intent as checkout above, but restricted to branches, so it
+# can't accidentally detach HEAD onto a file/commit path like checkout can.
+alias gsw='git switch'
+alias gswc='git switch -c'
+alias gswm='git switch main'
+alias gswma='git switch master'
 alias gci='git commit --interactive'
 alias gb='git branch'
 alias gba='git branch -a'
