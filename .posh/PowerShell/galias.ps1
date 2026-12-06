@@ -54,6 +54,12 @@ function gci { git commit --interactive @args }
 function gco { git checkout @args }
 function gcm { git checkout main }
 function gcma { git checkout master }
+# git switch (git 2.23+): same intent as checkout above, but restricted to branches, so it
+# can't accidentally detach HEAD onto a file/commit path like checkout can.
+function gsw { git switch @args }
+function gswc { git switch -c @args }
+function gswm { git switch main }
+function gswma { git switch master }
 function gb { git branch @args }
 function gba { git branch -a @args }
 function gbr { git branch --remote @args }
