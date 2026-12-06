@@ -86,6 +86,11 @@ alias gsta='git stash'
 alias gstp='git stash pop'
 alias gstd='git stash drop'
 alias grt='cd $(git rev-parse --show-cdup)'
+alias gwt='git worktree'
+alias gwta='git worktree add'
+alias gwtls='git worktree list'
+alias gwtrm='git worktree remove'
+alias gwtp='git worktree prune'
 
 # gshapr - show the merged PR(s) that brought a commit in (needs gh). owner/repo comes from
 # the remote URL (https / git@ / ssh://), so it works in any GitHub clone.

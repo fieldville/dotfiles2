@@ -100,6 +100,13 @@ function grrm { git remote remove @args }
 function grset { git remote set-url @args }
 function grup { git remote update @args }
 
+# worktree
+function gwt { git worktree @args }
+function gwta { git worktree add @args }
+function gwtls { git worktree list @args }
+function gwtrm { git worktree remove @args }
+function gwtp { git worktree prune @args }
+
 # config
 function gcfg { git config --list @args }
 function gori { git config --list --show-origin @args }   # PowerShell-only
